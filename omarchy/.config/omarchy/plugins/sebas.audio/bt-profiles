@@ -1,0 +1,22 @@
+#!/bin/bash
+# List Bluetooth audio card profiles as TSV:
+#   card  card-description  profile  label  active(1/0)
+# With "set <card> <profile>", switch the card to that profile.
+
+if [[ $1 == set ]]; then
+  exec pactl set-card-profile "$2" "$3"
+fi
+
+pactl -f json list cards 2>/dev/null | jq -r '
+  .[] | select(.name | startswith("bluez_card")) | . as $c
+  | .profiles | to_entries[]
+  | select(.key != "off" and .value.available)
+  | [ $c.name,
+      ($c.properties["device.description"] // $c.name),
+      .key,
+      ((if (.key | startswith("a2dp")) then "Hi-Fi playback"
+        elif (.key | startswith("headset")) then "Headset + mic"
+        else .value.description end)
+       + ((.value.description | capture("codec (?<c>[^)]+)") | " · " + .c) // "")),
+      (if .key == $c.active_profile then "1" else "0" end)
+    ] | @tsv'
