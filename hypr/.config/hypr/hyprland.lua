@@ -56,7 +56,9 @@ o.window("brave-tasks.google.com__mobile_list_~default-Default", { float = true,
 
 -- 1Password 8.12+ uses com.onepassword.OnePassword, which Omarchy's default
 -- ^(1password|1Password)$ rule misses. Float all variants (main, Quick Access, prompts).
-o.window("^(1[pP]assword|com.onepassword.OnePassword|com.1password.1Password)$", { no_screen_share = true, tag = "+floating-window" })
+-- Omarchy's default app rule sets no_screen_share, which blacks out 1Password in
+-- screen shares (e.g. Gliff). This later rule turns it back off; last rule wins.
+o.window("^(1[pP]assword|com.onepassword.OnePassword|com.1password.1Password)$", { no_screen_share = false, tag = "+floating-window" })
 
 -- Playwright CLI (agent browser automation): never steal focus / switch workspace.
 -- Playwright calls Page.bringToFront() on actions and opens new windows for tabs;

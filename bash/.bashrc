@@ -120,3 +120,5 @@ if [[ $- == *i* && -n "$HC_TERMINAL_ID" ]]; then
     PROMPT_COMMAND="__agent_resume;${PROMPT_COMMAND}"
 fi
 # <<< agent-resume <<<
+alias protontricks='flatpak run com.github.Matoking.protontricks'
+alias protontricks-launch='flatpak run --command=protontricks-launch com.github.Matoking.protontricks'
