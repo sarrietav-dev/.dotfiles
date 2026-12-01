@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { closeOverlay, focused, hc, layout, nextCommand, notify, props, run, setShared, shared, theme } from "herdr";
+import { closeOverlay, focused, hc, layout, nextCommand, props, run, setShared, shared, theme } from "herdr";
 
 // The app-side twin of the Herdr TUI prefix in ~/.config/herdr/config.toml:
 // Ctrl+Space opens the hint, and the bindings below are the ones that config
@@ -114,7 +114,6 @@ export default class TmuxPrefix extends View {
       run("layout.hide", { id });
     }
     setShared("zen", { layout: shared("layout"), hidden });
-    notify({ title: "Zen mode", body: `${PREFIX_LABEL} Z brings the window back` });
   }
 
   key(e, cx) {
