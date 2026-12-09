@@ -78,6 +78,20 @@
       "environment": {
         "OPENCODE_BROWSER_RUNTIME": "auto-update"
       }
+    },
+    "servers": {
+      "browse": {
+        "type": "local",
+        "command": [
+          "/home/sebas/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/home/sebas",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
     }
   }
 }
