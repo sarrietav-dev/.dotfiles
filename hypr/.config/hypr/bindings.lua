@@ -56,7 +56,12 @@ o.bind("SUPER + CTRL + RETURN", "Herdr", { launch = "herdr-app", focus = "^herdr
 o.bind("SUPER + SHIFT + CTRL + B", "Browser (Work)", "uwsm-app -- google-chrome-stable --new-window")
 -- SUPER + SHIFT + T (Activity) is already bound by Omarchy's defaults; binding
 -- it again made every press launch two btop windows.
-o.bind("SUPER + SHIFT + G", "WhatsApp", { webapp = "https://web.whatsapp.com/", focus = true })
+-- `focus = true` makes Omarchy focus the first window whose class or title
+-- contains the word "WhatsApp", so a browser tab or a document titled
+-- "WhatsApp ..." steals the key and the app never opens. Match the web app
+-- window class instead (brave-web.whatsapp.com__-Default, chrome-... etc.).
+o.bind("SUPER + SHIFT + G", "WhatsApp",
+  "omarchy-launch-or-focus-webapp 'web.whatsapp.com__' 'https://web.whatsapp.com/'")
 o.bind("SUPER + SHIFT + CTRL + SLASH", "Passwords (quick access)", "uwsm-app -- 1password --quick-access")
 o.bind("SUPER + SHIFT + ALT + A", "Gemini", { webapp = "https://gemini.google.com" })
 o.bind("SUPER + SHIFT + CTRL + T", "Google Tasks",
