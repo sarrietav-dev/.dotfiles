@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+local_writing="$HOME/Documents/Writing"
+remote='writing-drive:'
+state="$HOME/.local/state/writing-sync"
+config="$HOME/.config/rclone/rclone.conf"
+helper="$HOME/.local/lib/writing-sync/config.py"
+mode="${1:-run}"
+case "$mode" in
+  preview|initialize|run) ;;
+  *) printf 'Usage: writing-sync [preview|initialize|run]\n' >&2; exit 2 ;;
+esac
+[[ -d "$local_writing" ]] || { printf 'Writing folder is missing.\n' >&2; exit 1; }
+mkdir -p "$state" "$state/bisync"
+exec 9>"$state/run.lock"
+flock -n 9 || { printf 'Another Writing sync is running.\n' >&2; exit 1; }
+python3 "$helper" validate
+stamp="$(date -u +%Y%m%dT%H%M%S)-$$"
+args=(
+  bisync "$local_writing" "$remote" --config "$config"
+  --workdir "$state/bisync"
+  --filters-file "$HOME/.config/writing-sync/filters.txt"
+  --create-empty-src-dirs --compare size,modtime,checksum
+  --conflict-resolve none --conflict-loser num --suffix-keep-extension
+  --backup-dir1 "$HOME/.local/share/writing-sync-backups/$stamp"
+  --backup-dir2 "writing-drive:.writing-sync-backups/$stamp"
+  --resilient --recover --max-lock 5m --log-level INFO
+)
+case "$mode" in
+  preview)
+    if [[ -f "$state/initialized" ]]; then
+      rclone "${args[@]}" --dry-run
+    else
+      rclone "${args[@]}" --resync-mode newer --dry-run
+    fi
+    ;;
+  initialize)
+    [[ ! -e "$state/initialized" ]] || {
+      printf 'Already initialized. Use writing-sync run.\n' >&2; exit 1;
+    }
+    rclone "${args[@]}" --resync-mode newer
+    rclone check "$local_writing" "$remote" --config "$config" \
+      --filter-from "$HOME/.config/writing-sync/filters.txt"
+    touch "$state/initialized"
+    python3 "$helper" record
+    ;;
+  run)
+    [[ -f "$state/initialized" ]] || {
+      printf 'Run the dotfiles Writing sync installer to initialize the first merge.\n' >&2
+      exit 1
+    }
+    rclone "${args[@]}"
+    ;;
+esac

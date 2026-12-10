@@ -1,0 +1,10 @@
+# Local Git history stays on this machine; Drive is the backup now.
+- /.git/**
+# Obsidian per-device UI state and the locally generated Omarchy theme.
+- /.obsidian/workspace*
+- /.obsidian/themes/Omarchy/theme.css
+# Deleted notes and OS metadata.
+- /.trash/**
+- .DS_Store
+# Backups written by bisync on the remote side.
+- /.writing-sync-backups/**

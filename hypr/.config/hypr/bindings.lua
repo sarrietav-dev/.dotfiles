@@ -47,11 +47,6 @@ hl.unbind("SUPER + SHIFT + M")
 o.bind("SUPER + SHIFT + M", "Spotifast", { launch = "spotifast", focus = "spotifast" })
 o.bind("SUPER + CTRL + SHIFT + M", "Music (Spotify)", { omarchy = "spotify" })
 
--- Herdr: open the herdr-app window instead of Omarchy's default, which runs the
--- herdr TUI inside a terminal window (SUPER + CTRL + RETURN).
-hl.unbind("SUPER + CTRL + RETURN")
-o.bind("SUPER + CTRL + RETURN", "Herdr", { launch = "herdr-app", focus = "^herdr-app$" })
-
 -- Extra application bindings.
 o.bind("SUPER + SHIFT + CTRL + B", "Browser (Work)", "uwsm-app -- google-chrome-stable --new-window")
 -- SUPER + SHIFT + T (Activity) is already bound by Omarchy's defaults; binding
@@ -72,6 +67,11 @@ o.bind("SUPER + SHIFT + E", "Gmail", { webapp = "https://mail.google.com", focus
 o.bind("SUPER + SHIFT + R", "Omaread", { launch = "omaread" })
 o.bind("SUPER + SHIFT + ALT + E", "Gmail compose",
   { webapp = "https://mail.google.com/mail/u/0/#inbox?compose=new" })
+
+-- ChatGPT: the desktop app (openai-codex-desktop) instead of the web app that
+-- Omarchy binds by default. Focus the running window (class "chatgpt") or
+-- launch it when it is not open.
+o.rebind("SUPER + SHIFT + A", "ChatGPT", { launch = "chatgpt", focus = "^chatgpt$" })
 
 -- Voice assistant (optional). Install it with
 -- install/optional/install_omassistant.sh, then add:
