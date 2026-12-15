@@ -10,3 +10,6 @@ ai/.codex/history.jsonl
 
 # Python bytecode from package tests.
 __pycache__/
+
+# Fontconfig cache marker, rewritten by fc-cache.
+.uuid

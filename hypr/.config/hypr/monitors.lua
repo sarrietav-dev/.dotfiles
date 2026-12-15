@@ -36,10 +36,17 @@
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only, 3 = fullscreen games/video).
 -- hl.config({ misc = { vrr = 2 } })
 
--- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796474705.
+-- Kept from your earlier monitors.lua, which is saved as monitors.lua.bak.1796417914.
 local omarchy_gdk_scale = 1
 local omarchy_monitor_scale = 1
 
 hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
+
+-- ZTE TV sits to the left of the laptop, aligned with its top edge.
+-- The HDMI link only does 4K at 30 Hz, so the TV runs 1920x1080@60 instead:
+-- the panel upscales it 2:1 (still sharp) and motion stays smooth. That is the
+-- same desktop size as 4K at scale 2, so the UI reads from across the room.
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x0", scale = 1 })
+hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60", position = "-1920x0", scale = 1 })
 

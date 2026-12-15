@@ -12,8 +12,9 @@
     "thinking": "hide"
   },
   "animations": true,
-  "attention": {
-    "notifications": true
-  },
-  "plugins": ["./herdr-opencode"]
+  "tabs": {
+    "layout": "horizontal",
+    "scope": "global",
+    "mode": "off"
+  }
 }

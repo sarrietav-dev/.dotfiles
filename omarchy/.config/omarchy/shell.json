@@ -1,58 +1,35 @@
 {
-  "version": 1,
-  "idle": {
-    "screensaver": 150,
-    "lock": 300
-  },
   "bar": {
-    "position": "top",
-    "transparent": true,
+    "background": "none",
     "centerAnchor": "omarchy.clock",
     "layout": {
-      "left": [
-        {
-          "id": "omarchy.menu"
-        },
-        {
-          "id": "omarchy.workspaces"
-        }
-      ],
       "center": [
         {
           "id": "omarchy.indicators"
         },
         {
-          "id": "omarchy.clock",
+          "birthYear": 2002,
           "format": "ddd d MMM HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm",
-          "birthYear": 2002,
-          "lifeExpectancy": 90
+          "id": "omarchy.clock",
+          "lifeExpectancy": 90,
+          "verticalFormat": "HH\n—\nmm"
         },
         {
-          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Bogota",
+              "people": [
+                "@sarrietav-dev"
+              ],
               "zone": "America/Bogota"
             },
             {
-              "name": "London",
-              "zone": "Europe/London"
-            },
-            {
-              "name": "Dubai",
-              "zone": "Asia/Dubai"
-            },
-            {
-              "name": "Tokyo",
-              "zone": "Asia/Tokyo"
-            },
-            {
-              "name": "Los Angeles",
-              "zone": "America/Los_Angeles"
+              "name": "Eastern",
+              "zone": "US/Eastern"
             }
-          ]
+          ],
+          "id": "omarchy.elsewhen"
         },
         {
           "id": "omarchy.keyboard-layout"
@@ -70,9 +47,22 @@
           "id": "omarchy.system-update"
         }
       ],
+      "centerBegin": [],
+      "centerEnd": [],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "omarchy.workspaces"
+        }
+      ],
       "right": [
         {
           "id": "omarchy.tray"
+        },
+        {
+          "id": "sebas.social-blocker"
         },
         {
           "id": "sebas.pomodoro"
@@ -94,6 +84,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "sebas.audio"
         },
         {
@@ -107,21 +100,28 @@
         {
           "id": "superwhisper.panel"
         }
-      ],
-      "centerBegin": [],
-      "centerEnd": []
-    }
+      ]
+    },
+    "position": "top"
   },
-  "plugins": [
-    {
-      "id": "io.github.sirjul1337.lock-explorer",
-      "design": "ring"
-    }
+  "cloneSourceRestores": [
+    "io.github.sirjul1337.lock-explorer"
   ],
   "disabledPlugins": [
     "omarchy.lock"
   ],
-  "cloneSourceRestores": [
-    "io.github.sirjul1337.lock-explorer"
-  ]
+  "dock": {
+    "visibility": "hidden"
+  },
+  "idle": {
+    "lock": 300,
+    "screensaver": 150
+  },
+  "plugins": [
+    {
+      "design": "ring",
+      "id": "io.github.sirjul1337.lock-explorer"
+    }
+  ],
+  "version": 1
 }
