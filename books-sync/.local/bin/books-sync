@@ -24,6 +24,7 @@ args=(
   --filters-file "$HOME/.config/books-sync/filters.txt"
   --create-empty-src-dirs --compare size,modtime,checksum
   --conflict-resolve none --conflict-loser num --suffix-keep-extension
+  --track-renames --max-delete-renames-aware
   --backup-dir1 "$HOME/.local/share/books-sync-backups/$stamp"
   --backup-dir2 "books-drive:.books-sync-backups/$stamp"
   --resilient --recover --max-lock 5m --log-level INFO
