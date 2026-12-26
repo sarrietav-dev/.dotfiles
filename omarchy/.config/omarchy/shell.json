@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "none",
+    "background": "glassy",
     "centerAnchor": "omarchy.clock",
     "layout": {
       "center": [
@@ -9,27 +9,34 @@
         },
         {
           "birthYear": 2002,
-          "format": "ddd d MMM HH:mm",
+          "format": "ddd d MMM h:mm AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
           "lifeExpectancy": 90,
           "verticalFormat": "HH\n—\nmm"
         },
         {
+          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Bogota",
+              "zone": "America/Bogota",
               "people": [
                 "@sarrietav-dev"
-              ],
-              "zone": "America/Bogota"
+              ]
             },
             {
               "name": "Eastern",
               "zone": "US/Eastern"
+            },
+            {
+              "name": "Tahiti",
+              "zone": "Pacific/Tahiti",
+              "people": [
+                "@jairoanaya"
+              ]
             }
-          ],
-          "id": "omarchy.elsewhen"
+          ]
         },
         {
           "id": "omarchy.keyboard-layout"
