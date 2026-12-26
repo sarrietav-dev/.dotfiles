@@ -68,10 +68,8 @@ o.bind("SUPER + SHIFT + R", "Omaread", { launch = "omaread" })
 o.bind("SUPER + SHIFT + ALT + E", "Gmail compose",
   { webapp = "https://mail.google.com/mail/u/0/#inbox?compose=new" })
 
--- ChatGPT: the desktop app (openai-codex-desktop) instead of the web app that
--- Omarchy binds by default. Focus the running window (class "chatgpt") or
--- launch it when it is not open.
-o.rebind("SUPER + SHIFT + A", "ChatGPT", { launch = "chatgpt", focus = "^chatgpt$" })
+-- ChatGPT: open the web app, the same way SUPER + SHIFT + X opens X.
+o.rebind("SUPER + SHIFT + A", "ChatGPT", { webapp = "https://chatgpt.com" })
 
 -- Voice assistant (optional). Install it with
 -- install/optional/install_omassistant.sh, then add:
