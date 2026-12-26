@@ -100,6 +100,26 @@ Panel {
     btProfilesRefreshTimer.restart()
   }
 
+  // Shift+right-click on the bar button: toggle the JBL headset between
+  // hi-fi (AAC) and headset + mic (mSBC). The helper checks for the headset
+  // itself, so a missing headset leaves everything untouched.
+  function cycleHeadsetProfile() {
+    Quickshell.execDetached([btProfilesScript, "cycle"])
+    btProfilesRefreshTimer.restart()
+  }
+
+  // The bar window never takes keyboard focus, so Qt gets no modifier state
+  // from the compositor on a click there. Ask Hyprland whether Shift is held
+  // before deciding between cycling profiles and toggling mute.
+  function handleBarRightClick(modifiers) {
+    if (modifiers & Qt.ShiftModifier) {
+      cycleHeadsetProfile()
+      return
+    }
+    if (shiftQueryProc.running) return
+    shiftQueryProc.running = true
+  }
+
   // Identify true playback streams without reading node.properties here:
   // PwNode.properties is invalid until the node is bound, and reading it while
   // capture streams are appearing (for example, when Voxtype starts recording)
@@ -702,6 +722,18 @@ Panel {
     onTriggered: root.refreshDisplayAudioModels()
   }
 
+  Process {
+    id: shiftQueryProc
+    command: ["hyprctl", "repl", "return tostring(hl.is_key_down('Shift_L') or hl.is_key_down('Shift_R'))"]
+    stdout: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: {
+        if (String(text).trim() === "true") root.cycleHeadsetProfile()
+        else root.toggleAllMuted()
+      }
+    }
+  }
+
   BarIconButton {
     id: button
     anchors.fill: parent
@@ -720,6 +752,17 @@ Panel {
       var volume = root.setOutputVolume(root.outputVolume + wheel.steps * 0.05)
       root.showVolumeOsd(volume)
     }
+  }
+
+  // Right clicks land here so the compositor can be asked about Shift;
+  // left clicks pass through to the button above, and wheel stays covered.
+  MouseArea {
+    anchors.fill: button
+    z: 10
+    acceptedButtons: Qt.RightButton
+    cursorShape: button.pressable ? Qt.PointingHandCursor : Qt.ArrowCursor
+    onClicked: function(mouse) { root.handleBarRightClick(mouse.modifiers) }
+    onWheel: function(wheel) { button.wheelMoved(wheel.angleDelta.y) }
   }
 
   KeyboardPanel {

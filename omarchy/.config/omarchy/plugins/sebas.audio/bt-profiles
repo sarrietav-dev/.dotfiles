@@ -3,6 +3,26 @@
 #   card  card-description  profile  label  active(1/0)
 # With "set <card> <profile>", switch the card to that profile.
 
+# Switch the JBL Tune 770NC / GBL2770NC between its two useful profiles:
+# hi-fi (AAC) <-> headset + mic (mSBC). Does nothing when the headset is
+# not connected.
+if [[ $1 == cycle ]]; then
+  cards=$(pactl -f json list cards 2>/dev/null) || exit 0
+  card=$(jq -r '
+    .[] | select(.name | startswith("bluez_card"))
+    | select((.properties["device.description"] // "") | test("GBL2770NC|770NC"; "i"))
+    | .name
+  ' <<<"$cards" | head -n1)
+  [[ -z $card ]] && exit 0
+  active=$(jq -r --arg card "$card" '.[] | select(.name == $card) | .active_profile' <<<"$cards")
+  case $active in
+    headset-*) next=a2dp-sink ;;
+    a2dp-*)    next=headset-head-unit ;;
+    *)         next=a2dp-sink ;;
+  esac
+  exec pactl set-card-profile "$card" "$next"
+fi
+
 if [[ $1 == set ]]; then
   exec pactl set-card-profile "$2" "$3"
 fi
