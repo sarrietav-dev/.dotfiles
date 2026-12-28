@@ -9,7 +9,8 @@
   "session": {
     "sidebar": "hide",
     "scrollbar": false,
-    "thinking": "hide"
+    "thinking": "hide",
+    "verbosity": "medium"
   },
   "animations": true,
   "tabs": {
