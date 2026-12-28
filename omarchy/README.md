@@ -12,7 +12,6 @@ Stowed config for the Omarchy shell and user customizations (`~/.config/omarchy/
 - `lock-designs/Ring.qml` - customized Ring lock design
 - `branding/` - custom about/screensaver ASCII art
 - `plugins/sebas.bible/` - git submodule
-- `plugins/sebas.pomodoro/` - Pomodoro widget; installed and synced across devices by `install/install_pomodoro_sync.sh` (see `pomodoro-sync/`)
 
 Optional, not stowed by default: `optional/omassistant/` is a voice assistant
 plugin. Enable it with `install/optional/install_omassistant.sh`.
